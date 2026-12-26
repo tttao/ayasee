@@ -7,7 +7,16 @@ released version into the GitHub release notes.
 
 ## [Unreleased]
 
-### Fixed
+## [0.1.0] - unreleased
+
+First release (pre-alpha), published as release candidates: `v0.1.0-rc.2` (the run of `v0.1.0-rc.1`
+failed before publishing anything), `v0.1.0-rc.3`, `v0.1.0-rc.4`, `v0.1.0-rc.5`, then `v0.1.0-rc.6`; the changes
+of each candidate are listed newest first. The date is set when the final version is tagged, see
+[releasing](docs/guides/releasing.md).
+
+### Since v0.1.0-rc.5
+
+#### Fixed
 
 - **Trivy crashed on the bootstrap `ayasee init` writes** (#57): with the reviewer variables
   unset (always with `gate_mechanism: workflow`, and until the adopter fills them in with the
@@ -52,7 +61,8 @@ released version into the GitHub release notes.
   environment whose live record has no units. A missing stage directory still fails. Unit
   discovery now runs in the plan and apply scripts' own shell, so its refusals (`unit discovery
   failed`, `duplicate unit name`) stop the script at once instead of surfacing as a binding error.
-### Added
+
+#### Added
 
 - **`iac-import`: the first stage's import blocks from CI** (#58). A new reusable workflow,
   started by hand on a branch with a `unit` (or every unit of the first stage), plans read-only in
@@ -65,13 +75,6 @@ released version into the GitHub release notes.
   `workflow_dispatch` only). New: `ayasee import-plan --plan-dir`, `ayasee import-target`,
   `ayasee pr-comment --head-branch`. See
   [import blocks from CI](docs/concepts/pr-checks.md#import-blocks-from-ci-iac-import).
-
-## [0.1.0] - unreleased
-
-First release (pre-alpha), published as release candidates: `v0.1.0-rc.2` (the run of `v0.1.0-rc.1`
-failed before publishing anything), `v0.1.0-rc.3`, `v0.1.0-rc.4`, then `v0.1.0-rc.5`; the changes
-of each candidate are listed newest first. The date is set when the final version is tagged, see
-[releasing](docs/guides/releasing.md).
 
 ### Since v0.1.0-rc.4
 
