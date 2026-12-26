@@ -32,13 +32,14 @@ development platform.
 ```bash
 git clone <your fork> && cd ayasee
 uv sync                           # creates .venv with the dev group
-scripts/install-dev-tools.sh      # opa, conftest, terragrunt, actionlint, gitleaks, trivy into .tools/bin (gitignored)
+scripts/install-dev-tools.sh      # tofu, opa, conftest, terragrunt, actionlint, gitleaks, trivy into .tools/bin (gitignored)
 uv run pre-commit install         # the commit hooks (see below)
 ```
 
 `scripts/install-dev-tools.sh` installs pinned versions and verifies SHA-256 checksums. Pass tool names
-(`opa conftest terragrunt actionlint gitleaks trivy`) to install only some. zizmor is not installed by the script; run
-it with `uvx`. OpenTofu (`tofu`) must be on your `PATH` for the integration tests and the module tests.
+(`tofu opa conftest terragrunt actionlint gitleaks trivy`) to install only some. `TOFU_VERSION=1.12.6` installs the
+other pinned OpenTofu release (default 1.13.9). zizmor is not installed by the script; run it with `uvx`. OpenTofu
+(`tofu`) must be on your `PATH` for the integration tests and the module tests: `.tools/bin` on `PATH` is enough.
 Node.js 22 is needed only for `cockpit-site/`.
 
 ## Tests and checks

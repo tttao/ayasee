@@ -17,7 +17,7 @@ if command -v "$tool" >/dev/null 2>&1; then
   exec "$tool" "$@"
 fi
 case "$tool" in
-  tofu) hint="install OpenTofu (https://opentofu.org/docs/intro/install/) and put tofu on PATH" ;;
+  tofu) hint="run: scripts/install-dev-tools.sh tofu (or install OpenTofu and put tofu on PATH)" ;;
   *) hint="run: scripts/install-dev-tools.sh $tool" ;;
 esac
 echo "dev-tool: $tool not found in .tools/bin or on PATH; $hint" >&2

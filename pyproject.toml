@@ -81,3 +81,8 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+# tests/conftest.py makes `conftest` resolve as first-party; the tests/workflows helpers import it as a
+# third-party module, so keep that sorting (and the import blocks of those files) unchanged.
+[tool.ruff.lint.isort]
+known-third-party = ["conftest"]
