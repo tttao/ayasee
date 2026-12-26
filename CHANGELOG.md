@@ -7,6 +7,20 @@ released version into the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- **The `ci` workflow installs OpenTofu with `scripts/install-dev-tools.sh tofu`** instead of
+  `opentofu/setup-opentofu`, which Forgejo Actions cannot fetch. The version is pinned in `ci.yml`
+  (1.13.9 for the integration tests, 1.12.6 for the module tests), and the installer verifies each
+  release's SHA-256 checksum. The first step towards running ayasee's CI on Forgejo; the product
+  workflows are not affected.
+
+### Fixed
+
+- **The test suite depends on no forge variable**: with `GITHUB_API_URL` or `GITHUB_SERVER_URL`
+  exported by the runner (as on a Forgejo runner), 25 tests failed. Each test now starts without
+  the forge variables and sets the ones it needs.
+
 ## [0.1.0] - unreleased
 
 First release (pre-alpha), published as release candidates: `v0.1.0-rc.2` (the run of `v0.1.0-rc.1`

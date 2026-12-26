@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Install pinned dev tools (linux amd64) into .tools/bin, verifying SHA-256 checksums.
 # zizmor is not installed here: run it with `uvx zizmor`.
-# Usage: install-dev-tools.sh [--mirror URL] [opa|conftest|terragrunt|actionlint|gitleaks|trivy ...]
+# Usage: install-dev-tools.sh [--mirror URL] [tofu|opa|conftest|terragrunt|actionlint|gitleaks|trivy ...]
 #   (no tool installs all). --mirror URL (or AYASEE_TOOL_MIRROR) is an https base without a
 #   trailing slash that replaces https://github.com in the download URLs; checksums still apply.
+#   TOFU_VERSION=1.12.6 installs the other pinned OpenTofu release (default 1.13.9).
 set -euo pipefail
 
+# OpenTofu: both pins are checksum-verified below (the linux_amd64 line of each release's
+# tofu_<version>_SHA256SUMS). Renovate does not update this; the workflows that need a version state it.
+TOFU_VERSION="${TOFU_VERSION:-1.13.9}"
 OPA_VERSION=1.22.2
 OPA_SHA256=24e344d1fc394cd93dc75666f584cfb97c6981f7255af25f8d2979834317317b # opa_linux_amd64_static
 CONFTEST_VERSION=0.71.1
@@ -46,8 +50,8 @@ sg_check_mirror "$mirror"
 requested=("$@")
 for t in "${requested[@]}"; do
   case "$t" in
-    opa|conftest|terragrunt|actionlint|gitleaks|trivy) ;;
-    *) echo "unknown tool: $t (expected opa, conftest, terragrunt, actionlint, gitleaks or trivy)" >&2; exit 2 ;;
+    tofu|opa|conftest|terragrunt|actionlint|gitleaks|trivy) ;;
+    *) echo "unknown tool: $t (expected tofu, opa, conftest, terragrunt, actionlint, gitleaks or trivy)" >&2; exit 2 ;;
   esac
 done
 
@@ -56,6 +60,18 @@ fetch() {
   curl -fsSL --retry 3 -o "$tmp/$3" "$(sg_mirror_url "$mirror" "$1")"
   echo "$2  $tmp/$3" | sha256sum --check --quiet - || { echo "checksum mismatch: $3" >&2; exit 1; }
 }
+
+if want tofu; then
+  case "$TOFU_VERSION" in
+    1.13.9) tofu_sha256=b34b327cc1ef07178207b6f2cd1f5276537d3e5b7be316500f6dac50d4c0a857 ;;
+    1.12.6) tofu_sha256=50a6106fa4de523d09c87af85f3db1dd47535fc005727fdca6852146476b88ec ;;
+    *) echo "unknown TOFU_VERSION: $TOFU_VERSION (expected 1.13.9 or 1.12.6)" >&2; exit 2 ;;
+  esac
+  fetch "https://github.com/opentofu/opentofu/releases/download/v${TOFU_VERSION}/tofu_${TOFU_VERSION}_linux_amd64.tar.gz" \
+    "$tofu_sha256" tofu.tgz
+  tar -xzf "$tmp/tofu.tgz" -C "$tmp" tofu
+  install -m 0755 "$tmp/tofu" "$bin/tofu"
+fi
 
 if want opa; then
   fetch "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static" \
