@@ -1,8 +1,7 @@
 # forgejo-support Specification
 
 ## Purpose
-
-TBD - created by archiving change forgejo-actions-support. Update Purpose after archive.
+What ayasee guarantees on a Forgejo Actions runner: today, only that its own repository checks itself there. The product workflows are not supported on Forgejo.
 
 ## Requirements
 
