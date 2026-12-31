@@ -88,6 +88,11 @@ a change, so the maintainer pushes it (a token with the `workflow` scope, or SSH
 makes the same commit and refuses unless the pushed one has the tagged commit as parent and the
 same tree.
 
+The commands below assume the remote `origin` is the GitHub repository `tttao/ayasee`. Run
+`git remote -v` first. If GitHub is under another name (for example `github`), use that name in
+place of `origin` in every command below and in `origin/main` above, and pull main from it:
+`git pull --ff-only <github-remote> main`.
+
 ```bash
 git switch main && git pull --ff-only
 scripts/pin-release.sh tttao/ayasee v0.1.0   # creates release/v0.1.0 at main + one pin commit
